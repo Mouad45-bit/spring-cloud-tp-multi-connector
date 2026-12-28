@@ -2,26 +2,28 @@ package ma.formations.multiconnector;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.graphql.tester.AutoConfigureGraphQlTester;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.graphql.ExecutionGraphQlService;
 import org.springframework.graphql.execution.ErrorType;
+import org.springframework.graphql.test.tester.ExecutionGraphQlServiceTester;
 import org.springframework.graphql.test.tester.GraphQlTester;
 
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest
-@AutoConfigureGraphQlTester
-class BankGraphqlTest {
+class BankGraphqlTest extends AbstractConnectorTest {
 
     private static final String CREATE_CUSTOMER = """
             mutation Create($dto: AddCustomerRequest) {
               createCustomer(dto: $dto) { message username identityRef }
             }""";
 
-    @Autowired
     private GraphQlTester tester;
+
+    @Autowired
+    void setGraphQlService(ExecutionGraphQlService service) {
+        tester = ExecutionGraphQlServiceTester.create(service);
+    }
 
     @Test
     void shouldListCustomersWithTheirAccounts() {
