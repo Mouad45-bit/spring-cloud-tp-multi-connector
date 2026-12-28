@@ -7,6 +7,7 @@ import ma.formations.multiconnector.dtos.transaction.AddWirerTransferResponse;
 import ma.formations.multiconnector.dtos.transaction.GetTransactionListRequest;
 import ma.formations.multiconnector.dtos.transaction.TransactionDto;
 import ma.formations.multiconnector.service.ITransactionService;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,7 +28,7 @@ public class TransactionRestController {
     }
 
     @GetMapping
-    public List<TransactionDto> getTransactions(GetTransactionListRequest dto) {
+    public List<TransactionDto> getTransactions(@ParameterObject GetTransactionListRequest dto) {
         return transactionService.getTransactions(dto);
     }
 }
