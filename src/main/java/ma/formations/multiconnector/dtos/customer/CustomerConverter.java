@@ -28,4 +28,8 @@ public class CustomerConverter {
     public Customer addCustomerRequestToCustomer(AddCustomerRequest dto) {
         return modelMapper.map(dto, Customer.class);
     }
+
+    public UpdateCustomerResponse customerToUpdateCustomerResponse(Customer bo) {
+        return modelMapper.map(bo, UpdateCustomerResponse.class);
+    }
 }

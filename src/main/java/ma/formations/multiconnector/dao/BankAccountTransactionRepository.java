@@ -8,4 +8,6 @@ import java.util.List;
 
 public interface BankAccountTransactionRepository extends JpaRepository<BankAccountTransaction, Long> {
     List<BankAccountTransaction> findByBankAccount_RibAndCreatedAtBetween(String rib, Date from, Date to);
+
+    boolean existsByUser_Id(Long userId);
 }

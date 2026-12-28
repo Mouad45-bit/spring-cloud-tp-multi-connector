@@ -7,4 +7,6 @@ import java.util.Optional;
 
 public interface BankAccountRepository extends JpaRepository<BankAccount, Long> {
     Optional<BankAccount> findByRib(String rib);
+
+    boolean existsByCustomer_Id(Long customerId);
 }
