@@ -1,5 +1,6 @@
 package ma.formations.multiconnector.dtos.bankaccount;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import lombok.AllArgsConstructor;
@@ -21,5 +22,6 @@ public class AddBankAccountResponse {
     private String createdAt;
     @Enumerated(EnumType.STRING)
     private AccountStatus accountStatus;
+    @JsonIgnoreProperties("bankAccounts")
     private CustomerDto customer;
 }

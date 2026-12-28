@@ -1,5 +1,6 @@
 package ma.formations.multiconnector.dtos.customer;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -18,5 +19,6 @@ public class CustomerDto {
     private String identityRef;
     private String firstname;
     private String lastname;
+    @JsonIgnoreProperties("customer")
     private List<BankAccountDto> bankAccounts;
 }
