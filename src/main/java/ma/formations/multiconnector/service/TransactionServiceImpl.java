@@ -1,11 +1,13 @@
 package ma.formations.multiconnector.service;
 
 import lombok.AllArgsConstructor;
+import ma.formations.multiconnector.common.CommonTools;
 import ma.formations.multiconnector.dao.BankAccountRepository;
 import ma.formations.multiconnector.dao.BankAccountTransactionRepository;
 import ma.formations.multiconnector.dao.UserRepository;
 import ma.formations.multiconnector.dtos.transaction.AddWirerTransferRequest;
 import ma.formations.multiconnector.dtos.transaction.AddWirerTransferResponse;
+import ma.formations.multiconnector.dtos.transaction.GetTransactionListRequest;
 import ma.formations.multiconnector.dtos.transaction.TransactionConverter;
 import ma.formations.multiconnector.dtos.transaction.TransactionDto;
 import ma.formations.multiconnector.enums.AccountStatus;
@@ -31,6 +33,7 @@ public class TransactionServiceImpl implements ITransactionService {
     private final UserRepository userRepository;
 
     private final TransactionConverter transactionConverter;
+    private final CommonTools commonTools;
 
     @Override
     public AddWirerTransferResponse wiredTransfer(AddWirerTransferRequest dto) {
@@ -71,6 +74,8 @@ public class TransactionServiceImpl implements ITransactionService {
     }
 
     private void checkBusinessRules(BankAccount bankAccountFrom, BankAccount bankAccountTo, Double amount) {
+        if (amount == null || amount <= 0)
+            throw new BusinessException("the amount of the transfer must be positive");
 
         if (bankAccountFrom.getAccountStatus().equals(AccountStatus.CLOSED))
             throw new BusinessException(String.format("the bank account %s is closed !!", bankAccountFrom.getRib()));
@@ -89,7 +94,16 @@ public class TransactionServiceImpl implements ITransactionService {
     }
 
     @Override
-    public List<TransactionDto> getTransactions(String rib, Date dateFrom, Date dateTo) {
-        return transactionConverter.transactionDtos(bankAccountTransactionRepository.findByBankAccount_RibAndCreatedAtBetween(rib, dateFrom, dateTo));
+    public List<TransactionDto> getTransactions(GetTransactionListRequest dto) {
+        return transactionConverter.transactionDtos(bankAccountTransactionRepository.findByBankAccount_RibAndCreatedAtBetween(
+                dto.getRib(), parseDate(dto.getDateFrom()), parseDate(dto.getDateTo())));
+    }
+
+    private Date parseDate(String date) {
+        try {
+            return commonTools.stringToDate(date);
+        } catch (Exception e) {
+            throw new BusinessException(String.format("the date %s does not respect the format %s ", date, commonTools.getDateFormat()));
+        }
     }
 }
