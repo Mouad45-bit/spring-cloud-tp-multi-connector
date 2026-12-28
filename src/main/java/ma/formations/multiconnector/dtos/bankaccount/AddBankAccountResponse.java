@@ -22,6 +22,7 @@ import ma.formations.multiconnector.enums.AccountStatus;
 public class AddBankAccountResponse {
 
     private String message;
+    private Long id;
     private String rib;
     private Double amount;
     private String createdAt;

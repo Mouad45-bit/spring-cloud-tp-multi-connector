@@ -18,6 +18,7 @@ public class CustomerSummaryAdapter extends XmlAdapter<CustomerDto, CustomerDto>
             return null;
         }
         return CustomerDto.builder()
+                .id(customer.getId())
                 .username(customer.getUsername())
                 .identityRef(customer.getIdentityRef())
                 .firstname(customer.getFirstname())

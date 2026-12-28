@@ -23,6 +23,7 @@ import ma.formations.multiconnector.enums.AccountStatus;
 @XmlAccessorType(XmlAccessType.FIELD)
 public class BankAccountDto {
 
+    private Long id;
     private String rib;
     private Double amount;
     private String createdAt;
