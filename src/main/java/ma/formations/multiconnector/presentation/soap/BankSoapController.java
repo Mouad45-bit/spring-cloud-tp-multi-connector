@@ -35,7 +35,6 @@ public class BankSoapController {
     private final ITransactionService transactionService;
 
     @WebMethod
-
     @WebResult(name = "Customer")
     public List<CustomerDto> customers() {
         return customerService.getAllCustomers();

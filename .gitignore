@@ -2,3 +2,6 @@ target/
 .idea/
 *.iml
 HELP.md
+
+# Stubs generes a partir de bank.proto
+src/main/java/ma/formations/multiconnector/grpc/stub/
